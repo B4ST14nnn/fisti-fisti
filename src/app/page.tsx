@@ -4,6 +4,7 @@ import { Store, ShieldCheck, Sparkles, ArrowRight, Hammer, CheckCircle2 } from '
 import { createClient } from '@/lib/supabase/server'
 import { AddToCartButton } from '@/components/AddToCartButton'
 import { CartNavButton } from '@/components/CartNavButton'
+import { AuthNavActions } from '@/components/AuthNavActions'
 
 async function PlazaContent() {
   const supabase = await createClient()
@@ -170,18 +171,7 @@ export default function MallHomePage() {
               Pasaje B2B
             </Link>
             <CartNavButton />
-            <Link
-              href="/login"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Ingresar
-            </Link>
-            <Link
-              href="/mi-local"
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
-            >
-              Abrir mi local gratis
-            </Link>
+            <AuthNavActions />
           </div>
         </div>
       </nav>
