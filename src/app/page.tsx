@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { Store, ShieldCheck, Sparkles, ArrowRight, Hammer, CheckCircle2 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { AddToCartButton } from '@/components/AddToCartButton'
+import { CartNavButton } from '@/components/CartNavButton'
 
 async function PlazaContent() {
   const supabase = await createClient()
@@ -14,7 +16,7 @@ async function PlazaContent() {
 
   const { data: products } = await supabase
     .from('products')
-    .select('id, title, price, production_type, fair_price_verified, stores(name, slug, category)')
+    .select('id, title, price, production_type, fair_price_verified, store_id, stores(name, slug, category)')
     .eq('is_active', true)
     .order('created_at', { ascending: false })
 
@@ -131,6 +133,14 @@ async function PlazaContent() {
                     <span className="text-xl font-extrabold text-slate-900">
                       ${Number(product.price).toLocaleString('es-CL')}
                     </span>
+                    <AddToCartButton
+                      productId={product.id}
+                      title={product.title}
+                      price={Number(product.price)}
+                      storeId={product.store_id}
+                      storeName={storeInfo?.name ?? 'Local Fisti Fisti'}
+                      storeSlug={storeInfo?.slug ?? ''}
+                    />
                   </div>
                 </div>
               )
@@ -153,6 +163,7 @@ export default function MallHomePage() {
           </Link>
 
           <div className="flex items-center gap-3">
+            <CartNavButton />
             <Link
               href="/login"
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
