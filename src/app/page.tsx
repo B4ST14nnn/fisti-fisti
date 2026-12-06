@@ -162,7 +162,13 @@ export default function MallHomePage() {
             <span>Fisti Fisti</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <Link
+              href="/pasaje-b2b"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-50"
+            >
+              Pasaje B2B
+            </Link>
             <CartNavButton />
             <Link
               href="/login"
