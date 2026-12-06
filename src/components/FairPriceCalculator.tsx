@@ -4,10 +4,17 @@ import { useState } from 'react'
 import { ShieldCheck, Sparkles, Calculator } from 'lucide-react'
 import { calculateFairPrice } from '@/schemas/fair-price'
 
+export type CalculatedPriceData = {
+  finalPublicPrice: number
+  isFairPriceVerified: boolean
+  materialsCost: number
+  laborHours: number
+}
+
 export function FairPriceCalculator({
   onPriceCalculated,
 }: {
-  onPriceCalculated?: (price: number, isFair: boolean) => void
+  onPriceCalculated?: (data: CalculatedPriceData) => void
 }) {
   const [materialsCost, setMaterialsCost] = useState(3500)
   const [laborHours, setLaborHours] = useState(2)
@@ -28,9 +35,7 @@ export function FairPriceCalculator({
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Calculator className="h-5 w-5 text-emerald-600" />
-          <h3 className="text-lg font-bold text-slate-900">
-            Calculadora de Precio Justo
-          </h3>
+          <h3 className="text-lg font-bold text-slate-900">Calculadora de Precio Justo</h3>
         </div>
         {result.isFairPriceVerified ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
@@ -129,7 +134,12 @@ export function FairPriceCalculator({
           <button
             type="button"
             onClick={() =>
-              onPriceCalculated(result.finalPublicPrice, result.isFairPriceVerified)
+              onPriceCalculated({
+                finalPublicPrice: result.finalPublicPrice,
+                isFairPriceVerified: result.isFairPriceVerified,
+                materialsCost,
+                laborHours,
+              })
             }
             className="mt-4 w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
           >
